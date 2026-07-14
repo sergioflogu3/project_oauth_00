@@ -1,0 +1,33 @@
+server:
+  port: 9000     # convención: el Authorization Server vive en 9000
+
+spring:
+  application:
+    name: auth-server
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_db
+    username: postgres
+    password: postgres
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # Usuario temporal EN MEMORIA. En la clase 3 lo reemplazamos por Postgres.
+  security:
+    user:
+      name: usuario
+      password: password
+      roles: USER
+
+logging:
+  level:
+    org.springframework.security: TRACE   # imprescindible mientras aprendes
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
